@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const toc: TocItem[] = [
   { id: "scope", title: "Who this covers" },
-  { id: "signup", title: "Sign-up requests" },
+
   { id: "collect", title: "What we collect" },
   { id: "permissions", title: "Permissions on your phone" },
   { id: "not-collected", title: "What we do not collect" },
@@ -67,8 +67,8 @@ export default function PrivacyPage() {
           uses.
         </p>
         <p>
-          Accounts are created by the Institution for its students, faculty and administrators,
-          including through the temporary sign-up described below. PolyCheck is not offered to the general public and is not directed at children outside
+          Accounts are created by the Institution for its students, faculty and administrators.
+          PolyCheck is not offered to the general public and is not directed at children outside
           an institution&rsquo;s enrolled student body.
         </p>
         <p>
@@ -78,22 +78,6 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="signup" index={next()} title="Sign-up requests">
-        <p>
-          While PolyCheck is being evaluated, the Institution may open a temporary sign-up page on
-          this website. Sending a request does not create an account: an administrator reviews it
-          first.
-        </p>
-        <BulletList
-          items={[
-            <><strong>What the form takes:</strong> your full name, email address and chosen password, and for students the student number, program and year level. It also records when you accepted this policy.</>,
-            <><strong>What it is used for:</strong> only to review your request and create your account. The password is stored only as a salted bcrypt hash.</>,
-            <><strong>Who sees it:</strong> the Institution&rsquo;s system administrators. They never see your password.</>,
-            <><strong>How long:</strong> a waiting request is kept until it is decided. A rejected request is deleted. When a request is approved, the password hash moves to your account and the rest is kept as the record of the approval.</>,
-            <><strong>Spam protection:</strong> your IP address is counted for up to one hour to limit repeated requests. This page sets no cookies.</>,
-          ]}
-        />
-      </LegalSection>
 
       {/* 2 */}
       <LegalSection id="collect" index={next()} title="What we collect">
@@ -157,6 +141,11 @@ export default function PrivacyPage() {
             [
               "Audit log — who did what and when, including changes to Institution settings; some entries also record the IP address",
               "Accountability for sensitive actions.",
+              "Legitimate educational interests",
+            ],
+            [
+              "Imported attendance sheets — the marks an instructor imports from their own spreadsheet, PDF or photo, with who imported them, when, the file name and a fingerprint of the file. The file and pictures are not kept",
+              "Record attendance that was not captured by a scan, for example for a student without a phone, and let a wrong import be traced and undone. Such marks are labelled “Imported by teacher” and carry no location.",
               "Legitimate educational interests",
             ],
             [
@@ -309,6 +298,11 @@ export default function PrivacyPage() {
               "Your messages and the attendance data needed to answer them. The provider’s own terms also apply. Conversation threads are kept for 7 days.",
             ],
             [
+              "AI provider for reading attendance sheets (may differ from the assistant’s)",
+              "Only if the Institution turns this on and an instructor sends a page of a scanned or photographed attendance sheet while importing it.",
+              "The picture the instructor prepared. It can show the names, student numbers and attendance marks of students on that page, and anything else the instructor did not cover or crop out. It affects students listed on the page even if they never use AI themselves. PolyCheck does not keep the picture; the provider’s own terms govern what it keeps.",
+            ],
+            [
               "Error monitoring (web dashboard)",
               "If the Institution has configured it.",
               "Technical error reports: error details, page address and browser/device information.",
@@ -340,6 +334,7 @@ export default function PrivacyPage() {
             ["Evidence of an archived subject: class photos, excuse photos, check-in coordinates and scan-attempt logs", "Permanently erased 90 days after the instructor archives the subject. Restoring the subject before then cancels the erasure. Attendance results are kept."],
             ["An archived subject the instructor permanently deletes", "Removed at once, with its sections, class meetings, attendance records and files. This cannot be undone. The instructor is offered an export of the attendance records first, and the audit log records who deleted it."],
             ["Notifications", "Pruned after 30 days."],
+            ["Imported attendance sheets", "The marks and the import history stay with the attendance record. An instructor can undo an import. PolyCheck does not keep the uploaded file or pictures."],
             ["AI assistant conversations", "7 days."],
             ["Audit log", "7 years by default."],
             ["Server backups", "Not created automatically by PolyCheck. If the Institution’s server administrator makes backups, they are kept for the period the Institution sets, in addition to the above."],

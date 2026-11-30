@@ -4,8 +4,7 @@ import { useState } from "react";
 import { Download, Check, Globe } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import DownloadModal from "./DownloadModal";
-import Link from "next/link";
-import { useSignUpOpen } from "@/lib/registration";
+
 import { DEMO_QR_PAYLOAD, WEB_APP_URL } from "@/lib/config";
 
 const promises = [
@@ -16,7 +15,6 @@ const promises = [
 
 export default function Hero() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
-  const signUpOpen = useSignUpOpen();
 
   return (
     <>
@@ -38,15 +36,10 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              {signUpOpen ? (
-                <Link href="/register" className="btn btn-panel">
-                  Sign up for an account
-                </Link>
-              ) : null}
               <button
                 type="button"
                 onClick={() => setDownloadModalOpen(true)}
-                className={`btn ${signUpOpen ? "btn-panel-ghost" : "btn-panel"}`}
+                className="btn btn-panel"
               >
                 <Download className="w-4 h-4" />
                 Get the Android app

@@ -5,7 +5,7 @@ import { useTheme } from "./ThemeProvider";
 import { Sun, Moon, Menu, X, Download } from "lucide-react";
 import Link from "next/link";
 import DownloadModal from "./DownloadModal";
-import { useSignUpOpen } from "@/lib/registration";
+
 
 const navLinks = [
   { label: "How it works", href: "/#how" },
@@ -22,7 +22,7 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
-  const signUpOpen = useSignUpOpen();
+
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -68,14 +68,6 @@ export default function Navbar() {
               {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
 
-            {signUpOpen ? (
-              <Link
-                href="/register"
-                className="hidden lg:inline-flex h-10 items-center border border-golden px-4 text-xs font-bold uppercase tracking-[0.1em] text-golden hover:bg-white/10"
-              >
-                Sign up
-              </Link>
-            ) : null}
 
             <button
               type="button"
@@ -116,15 +108,7 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="mt-4 flex flex-col gap-3">
-                {signUpOpen ? (
-                  <Link
-                    href="/register"
-                    onClick={() => setMobileOpen(false)}
-                    className="btn border-golden text-golden"
-                  >
-                    Sign up
-                  </Link>
-                ) : null}
+
                 <button
                   type="button"
                   onClick={() => {
