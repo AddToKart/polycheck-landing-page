@@ -1,47 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Download, ShieldCheck, ArrowRight } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import Link from "next/link";
 import DownloadModal from "./DownloadModal";
 import Reveal from "./Reveal";
-import { APK_FILE, APK_URL, LATEST_RELEASE_API, WEB_APP_URL } from "@/lib/config";
-
-interface ReleaseMeta {
-  tagName: string | null;
-  sizeMb: string | null;
-}
+import { APK_URL, WEB_APP_URL } from "@/lib/config";
 
 export default function DownloadCta() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
-  const [meta, setMeta] = useState<ReleaseMeta | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch(LATEST_RELEASE_API, {
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((release) => {
-        if (!active || !release) return;
-        const asset = Array.isArray(release.assets)
-          ? release.assets.find((a: { name: string }) => a.name === APK_FILE)
-          : null;
-        setMeta({
-          tagName: typeof release.tag_name === "string" ? release.tag_name : null,
-          sizeMb:
-            typeof asset?.size === "number" ? (asset.size / (1024 * 1024)).toFixed(1) : null,
-        });
-      })
-      .catch(() => undefined); // offline: static labels stay, link still works
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const version = meta?.tagName ? `Version ${meta.tagName.replace(/^apk-v/, "")}` : "Latest version";
-
   return (
     <>
       <section id="download" className="panel px-5 sm:px-8 py-16 md:py-24">
@@ -82,11 +50,13 @@ export default function DownloadCta() {
               </div>
               <p className="panel-head mt-4 font-lora font-bold text-xl">On a computer? Scan this with your phone.</p>
               <p className="mt-2 text-sm">
-                {version}
-                {meta?.sizeMb ? ` · ${meta.sizeMb} MB` : ""} · Android 8.0 or newer
+                Android 8.0 or newer
               </p>
+              <a href={APK_URL} className="panel-head mt-3 text-sm font-bold underline underline-offset-4">
+                Download directly
+              </a>
               <p className="mt-3 inline-flex items-center gap-1.5 text-sm">
-                <ShieldCheck aria-hidden="true" className="panel-head w-4 h-4" /> Official signed app file from GitHub
+                <ShieldCheck aria-hidden="true" className="panel-head w-4 h-4" /> Official PolyCheck download
               </p>
             </div>
           </Reveal>

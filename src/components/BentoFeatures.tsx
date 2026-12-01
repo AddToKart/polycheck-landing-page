@@ -6,28 +6,28 @@ const features = [
   {
     icon: QrCode,
     title: "A QR code that expires",
-    body: "Every class gets its own code. In face-to-face classes your teacher keeps it open for up to 15 minutes. Codes that have been edited are refused.",
+    body: "Each class meeting gets its own code. Your teacher chooses how long students have to scan it.",
     highlight: true,
   },
   {
     icon: MapPin,
     title: "A location check, only when needed",
-    body: "Face-to-face classes check that you're in the classroom. Online classes ask you to check in at the start and end instead, and never use your location.",
+    body: "In-person classes check that you’re near the classroom. In an online class, your teacher can ask you to check in at the start and end. Those check-ins don’t use your location.",
   },
   {
     icon: WifiOff,
     title: "Works without signal",
-    body: "You can still scan when the connection drops. Your check-in waits on your phone and is sent when you reconnect or reopen the app.",
+    body: "Open PolyCheck online before class. If you lose internet during class, your check-in can wait on your device until you reconnect.",
   },
   {
     icon: MonitorCheck,
     title: "Live class list",
-    body: "Teachers watch check-ins come in, can put a large view on the projector, and can download attendance as a spreadsheet file.",
+    body: "Teachers see accepted check-ins as they come in. They can show the class list on a projector and download reports for school paperwork.",
   },
   {
     icon: Users,
     title: "Help from class officers",
-    body: "A class president can create, start and end the face-to-face sessions their professor allows. Quality officers (QAC) can upload photos showing the class took place.",
+    body: "Teachers can let the class president run certain in-person meetings and give assigned class officers permission to upload photos of the class.",
   },
   {
     icon: MessageSquareWarning,

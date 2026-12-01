@@ -8,8 +8,8 @@ import DownloadModal from "./DownloadModal";
 import { DEMO_QR_PAYLOAD, WEB_APP_URL } from "@/lib/config";
 
 const promises = [
-  "Works even with no signal in class",
-  "Checks you're in the room for face-to-face classes",
+  "Check in without signal if you opened PolyCheck online first",
+  "Location checked only for in-person classes",
   "One signed-in device per student",
 ];
 
@@ -22,17 +22,16 @@ export default function Hero() {
       <section className="pt-16 grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] lg:min-h-[min(100svh,54rem)]">
         <div className="panel flex items-center px-5 sm:px-8 lg:pr-12 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] py-12 sm:py-16">
           <div className="w-full max-w-xl">
-            <span className="label mb-6">Class attendance app</span>
+            <span className="label mb-6">Class attendance for PUP</span>
 
             <h1 className="panel-head font-lora font-bold text-[clamp(3.25rem,13vw,6rem)] leading-[0.95] tracking-[-0.03em]">
               PolyCheck.
             </h1>
             <p className="mt-5 font-lora font-bold text-2xl sm:text-3xl leading-snug">
-              Scan once. You&apos;re marked present.
+              Scan to check in.
             </p>
             <p className="mt-4 max-w-lg text-base sm:text-lg leading-relaxed">
-              Your teacher shows a QR code, you scan it with your phone, and your attendance is saved. No paper
-              sheet to pass around.
+              Your teacher shows a QR code and you scan it from your phone. You can see your attendance later, and your teacher keeps the class list in one place.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">

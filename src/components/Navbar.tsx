@@ -7,7 +7,7 @@ import Link from "next/link";
 import DownloadModal from "./DownloadModal";
 
 
-const navLinks = [
+const legalNavLinks = [
   { label: "How it works", href: "/#how" },
   { label: "Features", href: "/#features" },
   { label: "Who it's for", href: "/#roles" },
@@ -18,7 +18,16 @@ const navLinks = [
 // Maroon with golden text in light mode, near-black in dark mode: the dashboard's top bar.
 const BAR = "bg-maroon dark:bg-[#09090B] text-white";
 
-export default function Navbar() {
+export default function Navbar({ home = false }: { home?: boolean }) {
+  const navLinks = home
+    ? [
+        { label: "How to check in", href: "#how" },
+        { label: "How PolyCheck works", href: "#tech" },
+        { label: "Who it's for", href: "#roles" },
+        { label: "Fair attendance", href: "#fair" },
+        { label: "Download", href: "#download" },
+      ]
+    : legalNavLinks;
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);

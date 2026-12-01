@@ -1,79 +1,92 @@
-import type { ReactNode } from "react";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Check, ClipboardList, ShieldCheck, Smartphone } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import IngestGateway from "./IngestGateway";
-import TechStack from "./TechStack";
 
-// Plain-language versions of the load-test figures. The full numbers and test
-// conditions are in IngestGateway; change both together.
-const results = [
+const flow = [
   {
-    value: "2,000",
-    label: "first-time check-ins, 100 at a time",
-    detail: "None failed. 19 out of every 20 got a reply in under three quarters of a second.",
+    icon: BookOpen,
+    title: "School sets up the class",
+    body: "Your school gives you an account. Your teacher adds you to a class or shares a code you can use to join.",
   },
   {
-    value: "6,042 of 6,042",
-    label: "accepted check-ins were saved",
-    detail: "Counted across all of our test runs, with nothing left waiting afterwards.",
+    icon: Smartphone,
+    title: "You scan the class code",
+    body: "Scan the code your teacher shows. For an in-person class, PolyCheck uses your location at that moment to check that you’re near the classroom.",
   },
   {
-    value: "82,996",
-    label: "saved records checked for changes",
-    detail: "Records are linked to each other so edits can be spotted. No broken links were found.",
+    icon: ShieldCheck,
+    title: "PolyCheck checks and saves it",
+    body: "The system checks that the code was open when you scanned, that you belong to the class, and that you haven’t already been counted.",
+  },
+  {
+    icon: ClipboardList,
+    title: "The class list updates",
+    body: "You see the result in your attendance history. Your teacher can review problems, handle excuses, and download attendance reports.",
   },
 ];
 
-function More({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
-  return (
-    <details className="more card">
-      <summary className="min-h-16 p-5">
-        <span>
-          <span className="block font-bold text-base text-ink">{title}</span>
-          <span className="block text-sm text-muted">{hint}</span>
-        </span>
-        <Plus aria-hidden="true" className="more-icon w-6 h-6 shrink-0 text-accent" />
-      </summary>
-      <div className="border-t p-3 sm:p-5">{children}</div>
-    </details>
-  );
-}
-
 export default function UnderTheHood() {
   return (
-    <section id="tech" className="bg-page px-5 sm:px-8 py-16 md:py-24">
+    <section id="tech" className="bg-soft border-y px-5 sm:px-8 py-16 md:py-24">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading label="Speed and reliability" title="Ready for when the whole class scans at once.">
-          Check-ins are checked right away, lined up, and then saved in order, so a rush at the start of class
-          doesn&apos;t have to wait on each save.
+        <SectionHeading label="How PolyCheck fits together" title="From your scan to the class list.">
+          The Android app and the website use the same school account and attendance records. Here’s what happens between scanning and seeing your result.
         </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-          {results.map((result, i) => (
-            <Reveal key={result.label} delay={i * 90}>
-              <div className="card card-edge h-full p-6">
-                <p className="font-lora font-bold text-3xl lg:text-4xl text-accent leading-tight">{result.value}</p>
-                <p className="mt-1 font-bold text-base text-ink">{result.label}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{result.detail}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          These are our own tests from November 2026, on a small test server with made-up data, not a real
-          campus. Your results will depend on the server and the internet connection.
-        </p>
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-4 lg:gap-6 items-start">
+          <Reveal className="h-full">
+            <div className="panel h-full p-6 sm:p-8">
+              <h3 className="panel-head font-lora font-bold text-2xl sm:text-3xl leading-tight">
+                If the connection drops
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed">
+                Open PolyCheck on the device you’ll use while you still have internet. That gives it time to get your class details ready.
+              </p>
+              <ul className="mt-5 space-y-4 border-t panel-line pt-5">
+                <li className="flex gap-3 text-[15px] leading-relaxed">
+                  <Check aria-hidden="true" className="panel-head mt-1 h-4 w-4 shrink-0" />
+                  <span><strong>Online:</strong> your check-in is sent right away.</span>
+                </li>
+                <li className="flex gap-3 text-[15px] leading-relaxed">
+                  <Check aria-hidden="true" className="panel-head mt-1 h-4 w-4 shrink-0" />
+                  <span><strong>Offline:</strong> your device saves the check-in and sends it once you reconnect. It can take until then for your teacher to see it.</span>
+                </li>
+              </ul>
+              <p className="mt-5 border-t panel-line pt-5 text-sm leading-relaxed">
+                Your teacher can be online while your device is offline. A teacher who prepared the class and their Android app in advance can also show a code without internet.
+              </p>
+            </div>
+          </Reveal>
 
-        <div className="mt-10 space-y-3">
-          <p className="text-sm font-bold text-ink">For readers who want the technical details</p>
-          <More title="How the check-in server works" hint="The pipeline, full test figures and what happens when something fails">
-            <IngestGateway />
-          </More>
-          <More title="What PolyCheck is built with" hint="Programming tools, database and hosting">
-            <TechStack />
-          </More>
+          <Reveal delay={90}>
+            <ol className="card divide-y divide-line">
+              {flow.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="flex items-start gap-4 p-5 sm:px-6">
+                  <div className="icon-box"><Icon aria-hidden="true" className="w-5 h-5" /></div>
+                  <div>
+                    <h3 className="font-lora font-bold text-lg leading-snug text-ink">{title}</h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-muted">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
+
+        <Reveal className="mt-4 lg:mt-6">
+          <div className="card card-edge flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <h3 className="font-lora font-bold text-xl text-ink">Who can see attendance?</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-muted">
+                Students see their own records. Teachers see their own classes, and school staff see only the records their role allows.
+              </p>
+            </div>
+            <Link href="/privacy" className="btn btn-ghost shrink-0">
+              Read the privacy policy <ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

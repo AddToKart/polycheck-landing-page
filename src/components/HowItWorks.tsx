@@ -6,17 +6,17 @@ const steps = [
   {
     icon: QrCode,
     title: "Your teacher shows a QR code",
-    body: "It can be on their phone, laptop or the projector. Each class has its own code, and it only works for a short time.",
+    body: "They can show it on their phone, computer or projector. Each class meeting has its own code, with a time limit.",
   },
   {
     icon: ScanLine,
     title: "You scan it",
-    body: "Open PolyCheck and point your camera at the code. For face-to-face classes, it also checks that you're in the classroom.",
+    body: "Open PolyCheck and point your camera at the code. For in-person classes, PolyCheck checks that you’re near the classroom.",
   },
   {
     icon: CircleCheck,
-    title: "You're marked present",
-    body: "Your teacher sees your name appear on the class list. Scan a little after the deadline and you may be marked late instead.",
+    title: "See your result",
+    body: "When the check-in is accepted, you can see it in your attendance history. You may be marked late if you scan during the extra time your teacher allows.",
   },
 ];
 
@@ -53,8 +53,7 @@ export default function HowItWorks() {
             <div>
               <h3 className="panel-head font-lora font-bold text-xl mb-1">No signal in the classroom?</h3>
               <p className="text-[15px] leading-relaxed">
-                Your check-in is saved on your phone and sent when you&apos;re back online. Just open PolyCheck
-                while you have internet before class, so it can get ready.
+                Open PolyCheck while you have internet before class. If the connection drops, your device can save your check-in and send it when you reconnect.
               </p>
             </div>
           </div>

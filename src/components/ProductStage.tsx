@@ -27,11 +27,12 @@ export default function ProductStage() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
+    if (activeTab !== "scanner" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 180));
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [activeTab]);
 
   const onTabKeyDown = (e: React.KeyboardEvent, index: number) => {
     const next =
@@ -145,9 +146,7 @@ export default function ProductStage() {
                 <div>
                   <h3 className="font-lora font-bold text-2xl sm:text-3xl mb-3">A circle around the classroom</h3>
                   <p className="text-[15px] sm:text-base leading-relaxed text-muted">
-                    For face-to-face classes, your teacher picks a spot on a map and how wide the circle is, from
-                    10 to 500 meters. Inside the circle you can check in. Outside it you can&apos;t. Online
-                    classes never ask for your location.
+                    For in-person classes, your teacher marks the classroom area on a map. You need to be in that area when you scan. Online check-ins don&apos;t use your location.
                   </p>
                   <p className="mt-5 flex items-start gap-3 text-sm font-bold">
                     <span className="badge badge-present">
