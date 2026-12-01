@@ -31,7 +31,23 @@ export default function Navbar({ home = false }: { home?: boolean }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
 
+  useEffect(() => {
+    if (!home) return;
+
+    let docked = false;
+    function updateDock() {
+      const next = docked ? window.scrollY > 24 : window.scrollY >= 72;
+      if (next === docked) return;
+      docked = next;
+      setCompact(next);
+    }
+
+    window.addEventListener("scroll", updateDock, { passive: true });
+    updateDock();
+    return () => window.removeEventListener("scroll", updateDock);
+  }, [home]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -46,7 +62,8 @@ export default function Navbar({ home = false }: { home?: boolean }) {
     <>
       <nav
         aria-label="Primary"
-        className={`fixed top-0 left-0 right-0 z-50 h-16 border-b border-golden/25 ${BAR} [&_:focus-visible]:outline-golden`}
+        data-compact={home ? compact : undefined}
+        className={`fixed top-0 left-0 right-0 z-50 h-16 border-b border-golden/25 ${BAR} [&_:focus-visible]:outline-golden${home ? " home-nav-dock" : ""}`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 h-full flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5">
@@ -55,7 +72,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
             <span className="font-lora font-bold text-xl text-golden tracking-tight">PolyCheck</span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-7">
+          <div className={`hidden lg:flex items-center gap-7${home ? " home-nav-links" : ""}`}>
             {navLinks.map((link) => (
               <a
                 key={link.href}
