@@ -47,8 +47,9 @@ export default function PrivacyPage() {
       <Callout title="At a glance">
         <BulletList
           items={[
-            <>Location is read <strong>only at the moment you scan</strong> a QR code in an <strong>in-person</strong> session. Online sessions never collect it, and the app does not track you in the background.</>,
+            <>Location is read <strong>only while you scan</strong> a QR code in an <strong>in-person</strong> session. Online sessions never collect it, and the app does not track you in the background.</>,
             <>Check-in coordinates are <strong>automatically erased after 7–90 days</strong> (30 by default). The attendance result itself stays with the class record.</>,
+            <>If a scan is <strong>refused</strong> (outside the class area, or a phone faking its location), your instructor sees that it happened and how far away it was, <strong>not the exact spot</strong>. The exact reading is erased after 7 days.</>,
             <>We use your data to verify attendance, catch proxy check-ins and resolve disputes — <strong>not for advertising</strong>, and we do not sell it.</>,
             <>The Android app contains <strong>no advertising or third-party analytics SDKs</strong>.</>,
             <>You can ask for access, correction or deletion, and you can contest any attendance entry from inside the app.</>,
@@ -114,6 +115,21 @@ export default function PrivacyPage() {
               "Legitimate educational interests",
             ],
             [
+              "Refused check-ins — your name, the class, the time, the reason it was refused and how far you were from the class area",
+              "Show your instructor that a check-in was tried and why it did not count (for example, from outside the class area or from a phone faking its location).",
+              "Legitimate educational interests",
+            ],
+            [
+              "Online meeting attendance (only for online classes, and only if your instructor adds it) — the name and email shown in the Google Meet or Microsoft Teams attendance report, when you joined and left, and minutes attended",
+              "Show your instructor who was in the online meeting, next to the attendance record. It never changes an attendance mark by itself.",
+              "Legitimate educational interests",
+            ],
+            [
+              "Two-step sign-in (staff only) — an authenticator key stored encrypted, single-use backup codes stored only as hashes, and short-lived emailed codes stored only as hashes",
+              "Protect administrator and faculty accounts with a second sign-in step.",
+              "Legitimate educational interests",
+            ],
+            [
               "Signed QR tokens and their hashes — issued when an instructor starts a session, valid 1–15 minutes",
               "Cryptographic proof that a check-in came from an instructor-signed code and was not replayed.",
               "Legitimate educational interests",
@@ -173,9 +189,24 @@ export default function PrivacyPage() {
         />
         <p>
           These signals can cause a check-in to be flagged as <em>disputed</em> for an instructor
-          to review. They do not by themselves decide your grade or academic standing. The web
+          to review. A check-in from a phone with a <strong>mock-location (fake GPS) provider</strong>{" "}
+          active is refused instead: it does not count as attendance, your instructor is notified,
+          it appears on the class&rsquo;s check-in map and in the instructor&rsquo;s Fake GPS list, and
+          an entry is written to the audit log. None of this decides your grade or academic
+          standing by itself, and you can contest an attendance entry as described below. The web
           dashboard cannot detect fake GPS or a rooted device, and the Android signals come from
           your phone, so they cannot catch every attempt.
+        </p>
+
+        <SubHeading>Refused check-ins</SubHeading>
+        <p>
+          When a scan is refused, for example because you were outside the class area, PolyCheck
+          keeps a record of the attempt so your instructor can see what happened. The
+          instructor&rsquo;s map places a refused attempt at its true distance from the class area,
+          in one of eight rough directions (north, north-east and so on), never at the exact spot.
+          The exact reading stays on the server for at most 7 days so the check can be confirmed,
+          and is then erased; the attempt itself is deleted after 90 days. Accepted check-ins are
+          shown where they were, which is inside the class area.
         </p>
 
         <SubHeading>Instructor location</SubHeading>
@@ -255,8 +286,8 @@ export default function PrivacyPage() {
         <BulletList
           items={[
             <><strong>Students</strong> see their own records, classes, schedule and ID. Section officers (class president, QAC) can additionally do what their role allows — create sessions or upload proof-of-class photos for their own section.</>,
-            <><strong>Faculty</strong> see the classes and sessions they teach, including check-in results, disputes, excuse requests and proof photos for those classes.</>,
-            <><strong>Administrators</strong> — super admins and faculty with an administrative designation (IT Coordinator, Course Head, Registrar) — see only what their designation and course or department scope requires, such as reports, account management or server status.</>,
+            <><strong>Faculty</strong> see the classes and sessions they teach, including check-in results, refused check-ins (with distance and a rough direction only), disputes, excuse requests, meeting attendance reports and proof photos for those classes.</>,
+            <><strong>Administrators</strong> — super admins and faculty with an administrative designation (IT Coordinator, Course Head) — see only what their designation and course scope requires, such as reports, account management, the audit log or server status. IT Coordinators can also see which devices an account is signed in on (device type, IP address and sign-in times) so they can sign it out or help with access problems; every such action is recorded in the audit log.</>,
           ]}
         />
         <p>
@@ -279,8 +310,8 @@ export default function PrivacyPage() {
             ],
             [
               "Resend (email delivery)",
-              "Only if the Institution turns email on: to send an account activation link, or a password reset link you ask for.",
-              "The recipient email address, your name, and the message containing a single-use link, plus delivery status. No password, student number or attendance data is included.",
+              "Only if the Institution turns email on: to send an account activation link, a password reset link you ask for, or (staff only) a two-step sign-in code.",
+              "The recipient email address, your name, and the message containing a single-use link or code, plus delivery status. No password, student number or attendance data is included.",
             ],
             [
               "OpenStreetMap (Android app) and CARTO (web dashboard)",
@@ -301,6 +332,11 @@ export default function PrivacyPage() {
               "AI provider for reading attendance sheets (may differ from the assistant’s)",
               "Only if the Institution turns this on and an instructor sends a page of a scanned or photographed attendance sheet while importing it.",
               "The picture the instructor prepared. It can show the names, student numbers and attendance marks of students on that page, and anything else the instructor did not cover or crop out. It affects students listed on the page even if they never use AI themselves. PolyCheck does not keep the picture; the provider’s own terms govern what it keeps.",
+            ],
+            [
+              "Google (Meet) and Microsoft (Teams)",
+              "Only for an online class whose instructor adds a meeting attendance report, either by uploading the platform’s attendance file or by connecting their own Google or Microsoft account.",
+              "PolyCheck reads the meeting’s attendance report (names, emails, join and leave times) with read-only access. Nothing from PolyCheck is sent to the platform. For a connected account, PolyCheck stores only an encrypted access token, which the instructor can disconnect at any time.",
             ],
             [
               "Error monitoring (web dashboard)",
@@ -328,10 +364,12 @@ export default function PrivacyPage() {
             ["Account identity", "For as long as the Institution keeps the account. Accounts are disabled rather than deleted in the app; send erasure requests to the Institution."],
             ["Attendance record and signed token snapshot", "With the academic-year records. No automatic job ever erases the decision (present, late, absent…). It is removed only if the instructor permanently deletes an archived subject, described below."],
             ["Check-in GPS coordinates, accuracy and risk signals on the server", "Automatically erased by a nightly job after the Institution’s retention window: 7–90 days, 30 by default. The attendance result stays."],
+            ["Exact position of a refused check-in", "Erased after 7 days. The distance, rough direction and reason stay with the attempt."],
             ["Rejected scan attempts not linked to an attendance record", "Deleted after 90 days by default."],
+            ["Online meeting attendance reports", "With the class record, and erased 90 days after the subject is archived, with the subject’s other evidence."],
             ["Dispute and excuse submissions", "With the academic-year record; the outcome is kept after coordinates are erased."],
             ["Proof-of-class photos", "Until an instructor deletes them, or 90 days after the subject is archived, whichever comes first. Report screenshots follow the lifecycle of the report."],
-            ["Evidence of an archived subject: class photos, excuse photos, check-in coordinates and scan-attempt logs", "Permanently erased 90 days after the instructor archives the subject. Restoring the subject before then cancels the erasure. Attendance results are kept."],
+            ["Evidence of an archived subject: class photos, excuse photos, check-in coordinates, scan-attempt logs and meeting attendance reports", "Permanently erased 90 days after the instructor archives the subject. Restoring the subject before then cancels the erasure. Attendance results are kept."],
             ["An archived subject the instructor permanently deletes", "Removed at once, with its sections, class meetings, attendance records and files. This cannot be undone. The instructor is offered an export of the attendance records first, and the audit log records who deleted it."],
             ["Notifications", "Pruned after 30 days."],
             ["Imported attendance sheets", "The marks and the import history stay with the attendance record. An instructor can undo an import. PolyCheck does not keep the uploaded file or pictures."],

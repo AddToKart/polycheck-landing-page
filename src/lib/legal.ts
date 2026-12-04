@@ -2,8 +2,8 @@
  * Shared metadata for the Privacy Policy and Terms pages.
  * Bump LEGAL_UPDATED whenever either document changes materially.
  */
-export const LEGAL_UPDATED = "November 30, 2026";
-export const LEGAL_VERSION = "1.5";
+export const LEGAL_UPDATED = "December 5, 2026";
+export const LEGAL_VERSION = "1.6";
 
 /**
  * Optional public contact for privacy requests (set at build time).
